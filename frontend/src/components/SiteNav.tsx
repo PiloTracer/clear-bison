@@ -1,59 +1,31 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import Image from "next/image";
+import { Icon } from "@/components/Icon";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { useLocale } from "@/i18n/LocaleProvider";
 
 export function SiteNav() {
   const { t } = useLocale();
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   return (
-    <header className={`site-nav${scrolled ? " is-scrolled" : ""}`}>
+    <header className="site-nav">
+      <a className="skip-link" href="#content">{t.nav.skip}</a>
       <div className="shell site-nav__inner">
-        <a className="brand-link" href="#top" aria-label="ClearBison home">
-          <img src="/mark-metal.png" alt="" width={36} height={36} />
-          <span>
-            <span className="clear">Clear</span>
-            <span className="bison">Bison</span>
-          </span>
+        <a className="brand-link" href="#top" aria-label={t.nav.home}>
+          <Image src="/mark.png" alt="" width={31} height={34} unoptimized />
+          <span>ClearBison</span>
         </a>
-        <nav aria-label="Primary">
-          <ul className="nav-links">
-            <li>
-              <a href="#difference">{t.nav.difference}</a>
-            </li>
-            <li>
-              <a href="#product">{t.nav.product}</a>
-            </li>
-            <li>
-              <a href="#options">{t.nav.options}</a>
-            </li>
-            <li>
-              <a href="#trust">{t.nav.trust}</a>
-            </li>
-            <li>
-              <a href="#faq">{t.nav.faq}</a>
-            </li>
-            <li>
-              <LanguageSwitch />
-            </li>
-            <li>
-              <a className="btn btn-primary" href="#contact">
-                {t.nav.talk}
-              </a>
-            </li>
-          </ul>
+        <nav className="nav-links" aria-label={t.nav.primaryAria}>
+          <a href="#product">{t.nav.product}</a>
+          <a href="#stress-test">{t.nav.stress}</a>
+          <a href="#options">{t.nav.options}</a>
         </nav>
-        <div className="site-nav__mobile-lang">
+        <div className="site-nav__actions">
           <LanguageSwitch />
+          <a className="btn btn-secondary site-nav__cta" href="/?option=scan-fix#contact">
+            {t.nav.talk}<Icon name="arrow" size={16} />
+          </a>
         </div>
       </div>
     </header>

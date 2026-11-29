@@ -2,16 +2,17 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { SiteNav } from "@/components/SiteNav";
 import { LocaleProvider } from "@/i18n/LocaleProvider";
+import { messages } from "@/i18n/messages";
 
 export const metadata: Metadata = {
-  title: "ClearBison: security scans you can patch from",
-  description:
-    "ClearBison runs authorized security scans on code you own or systems you control, then hands you findings you can fix. I quote after a short call. No public price list.",
+  title: messages.en.metaTitle,
+  description: messages.en.metaDescription,
   metadataBase: new URL("https://clearbison.com"),
+  alternates: { canonical: "/" },
+  icons: { icon: "/mark.png" },
   openGraph: {
-    title: "ClearBison: security scans you can patch from",
-    description:
-      "Authorized security scanning for repositories and domains you control. You get a report you can patch from.",
+    title: messages.en.metaTitle,
+    description: messages.en.metaDescription,
     url: "https://clearbison.com",
     siteName: "ClearBison",
     type: "website",
@@ -42,7 +43,7 @@ export default function RootLayout({
       </head>
       <body>
         <LocaleProvider>
-          <a id="top" />
+          <span id="top" />
           <SiteNav />
           {children}
         </LocaleProvider>

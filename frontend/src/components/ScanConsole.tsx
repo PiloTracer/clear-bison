@@ -1,102 +1,89 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useId, useState, type KeyboardEvent } from "react";
+import { Icon, type IconName } from "@/components/Icon";
 import { useLocale } from "@/i18n/LocaleProvider";
 
-/**
- * Animated sample scan. Steps: 0 command typed → 1..3 passes → 4..6 findings → 7 summary.
- * Respects prefers-reduced-motion by rendering the final state immediately.
- */
-const LAST_STEP = 7;
+const STEP_ICONS: IconName[] = ["shield", "wrench", "check"];
+const ROW_ICONS: IconName[] = ["lock", "file", "globe"];
+const STATUSES = [
+  ["urgent", "attention", "quiet"],
+  ["progress", "progress", "quiet"],
+  ["done", "done", "quiet"],
+];
 
 export function ScanConsole() {
   const { t } = useLocale();
-  const c = t.console;
-  const rows = t.board.rows;
-  const [typed, setTyped] = useState(0);
-  const [step, setStep] = useState(-1);
+  const id = useId();
+  const [active, setActive] = useState(0);
+  const { preview } = t;
+  const step = preview.steps[active];
 
-  useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
-      setTyped(c.command.length);
-      setStep(LAST_STEP);
-      return;
-    }
-    setTyped(0);
-    setStep(-1);
-    let i = 0;
-    let s = -1;
-    let timer: ReturnType<typeof setTimeout>;
-    const typeNext = () => {
-      i += 1;
-      setTyped(i);
-      if (i < c.command.length) {
-        timer = setTimeout(typeNext, 22 + Math.random() * 30);
-      } else {
-        timer = setTimeout(stepNext, 380);
-      }
+  function moveTab(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    const last = preview.steps.length - 1;
+    const tabTargets: Record<string, number> = {
+      ArrowLeft: index === 0 ? last : index - 1,
+      ArrowRight: index === last ? 0 : index + 1,
+      Home: 0,
+      End: last,
     };
-    const stepNext = () => {
-      s += 1;
-      setStep(s);
-      if (s < LAST_STEP) timer = setTimeout(stepNext, s < 3 ? 520 : 340);
-    };
-    timer = setTimeout(typeNext, 700);
-    return () => clearTimeout(timer);
-  }, [c.command]);
+    const next = tabTargets[event.key];
+    if (next === undefined) return;
 
-  const done = step >= LAST_STEP;
+    event.preventDefault();
+    setActive(next);
+    document.getElementById(`${id}-tab-${next}`)?.focus();
+  }
 
   return (
-    <div className="console" aria-label={c.title}>
-      <div className="console__bar">
-        <span className="console__dots" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-        </span>
-        <span className="console__title">{c.title}</span>
-        <span className={`console__state${done ? " is-done" : ""}`} aria-hidden="true" />
+    <div className="console" aria-label={preview.label} role="group">
+      <div className="console__head">
+        <span className="console__brand"><Icon name="terminal" size={17} />{preview.label}</span>
+        <span className="example-label">{preview.example}</span>
       </div>
-      <div className="console__body">
-        <p className="console__cmd">
-          <span className="console__prompt">$</span>
-          <span>{c.command.slice(0, typed)}</span>
-          {step < 0 ? <span className="console__caret" aria-hidden="true" /> : null}
-        </p>
-
-        <ul className="console__passes">
-          {c.passes.map((p, idx) => (
-            <li key={p.name} className={step >= idx ? "is-in" : ""}>
-              <span className="console__ok">✓</span>
-              <span className="console__pass">{p.name}</span>
-              <span className="console__note">{p.note}</span>
-              <span className="console__hits">{p.hits}</span>
-            </li>
-          ))}
-        </ul>
-
-        <p className={`console__label${step >= 3 ? " is-in" : ""}`}>{c.findingsLabel}</p>
-        <ul className="console__findings">
-          {rows.map((row, idx) => (
-            <li key={row.where} className={`sev-${row.level}${step >= 4 + idx ? " is-in" : ""}`}>
-              <span className="sev-pill">{row.label}</span>
-              <span className="console__fix">{row.fix}</span>
-              <code>{row.where}</code>
-            </li>
-          ))}
-        </ul>
-
-        <div className={`console__summary${done ? " is-in" : ""}`}>
-          <strong>{c.summary}</strong>
-          <span>{c.written}</span>
+      <div className="console__tabs" role="tablist" aria-label={preview.example}>
+        {preview.steps.map((item, index) => (
+          <button
+            key={index}
+            id={`${id}-tab-${index}`}
+            type="button"
+            role="tab"
+            aria-selected={active === index}
+            aria-controls={`${id}-panel-${index}`}
+            tabIndex={active === index ? 0 : -1}
+            onClick={() => setActive(index)}
+            onKeyDown={(event) => moveTab(event, index)}
+          >
+            <Icon name={STEP_ICONS[index]} size={15} />{item.tab}
+          </button>
+        ))}
+      </div>
+      {preview.steps.map((item, index) => (
+        <div
+          className="console__panel"
+          key={index}
+          id={`${id}-panel-${index}`}
+          role="tabpanel"
+          aria-labelledby={`${id}-tab-${index}`}
+          hidden={active !== index}
+          tabIndex={0}
+        >
+          <h2>{item.title}</h2>
+          <p>{item.body}</p>
+          <ul className="console__rows">
+            {item.rows.map((row, rowIndex) => (
+              <li key={row.label}>
+                <span className="console__row-icon"><Icon name={ROW_ICONS[rowIndex]} size={16} /></span>
+                <span className="console__entry"><strong>{row.label}</strong><small>{row.detail}</small></span>
+                <span className={`status-pill status-pill--${STATUSES[index][rowIndex]}`}>{row.status}</span>
+              </li>
+            ))}
+          </ul>
         </div>
+      ))}
+      <div className="console__progress" aria-hidden="true">
+        {preview.steps.map((item, index) => <span key={item.tab} className={step === item ? "is-active" : ""} />)}
       </div>
-      <a className={`console__cta${done ? " is-in" : ""}`} href="#contact">
-        {c.cta}
-        <span aria-hidden="true">→</span>
-      </a>
     </div>
   );
 }

@@ -14,6 +14,9 @@ type IconName =
   | "arrow"
   | "plus"
   | "seat"
+  | "pause"
+  | "play"
+  | "expand"
   | "doc";
 
 const PATHS: Record<IconName, string> = {
@@ -31,6 +34,9 @@ const PATHS: Record<IconName, string> = {
   wrench: "M14.5 6.5a4 4 0 00-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 005.3-5.3l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6z",
   arrow: "M5 12h14M13 6l6 6-6 6",
   plus: "M12 5v14M5 12h14",
+  pause: "M9 5v14M15 5v14",
+  play: "M8 5l11 7-11 7z",
+  expand: "M14 4h6v6m0-6l-7 7m-3 9H4v-6m0 6l7-7",
   seat: "M12 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM5 20v-1a7 7 0 0114 0v1M17 4.5l1.5 1.5L21 3.5",
   doc: "M8 3h8l4 4v14H4V3h4zM8 12h8M8 16h8M8 8h4",
 };

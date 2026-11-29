@@ -1,7 +1,7 @@
 {
   "ref": "REPLACE:PROJECT_REF",
-  "updated": "YYYY-MM-DD",
-  "goal": "one-line session or task goal",
-  "allowed_paths": [],
-  "allowed_patterns": []
+  "updated": "2026-11-29",
+  "goal": "Refresh ClearBison marketing and contact intake for security remediation and the load-testing pilot",
+  "allowed_paths": [".work/context/HANDOFF.md", ".work/touch-scope", "backend/src/clearbison_api/main.py"],
+  "allowed_patterns": ["frontend/src/app/*", "frontend/src/components/*", "frontend/src/i18n/*", "frontend/public/clearbison-manager-*.png", "frontend/public/code-development-group*.png"]
 }

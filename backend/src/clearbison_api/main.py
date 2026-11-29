@@ -44,7 +44,7 @@ class ContactRequest(BaseModel):
     email: EmailStr
     option: str = Field(
         default="",
-        description="Engagement option id: package | repo-scan | domain-scan | scan-fix",
+        description="Engagement option id: package | repo-scan | domain-scan | scan-fix | stress-test",
         max_length=40,
     )
     message: str = Field(min_length=1, max_length=4000)

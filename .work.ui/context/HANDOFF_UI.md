@@ -1,11 +1,11 @@
 # HANDOFF_UI
 
-**Status:** Active · **Updated:** 2026-11-22  
+**Status:** Active · **Updated:** 2026-11-29  
 **Pick-up:** `.work.ui/plans/NEXT_UI.md`
 
 ## State
 
-Landing redesigned as a conversion page: hero scan console, noise-vs-signal comparison, product bento, options, FAQ, founding+contact close. `#reel` was removed earlier.
+Landing ships scan/remediate + Manager tour + stress-test pilot + contact intake. Customer logo stays the existing mask. Whole-tree close committed the site on 2026-11-29.
 
 ## Latest action (@ui-director)
 
@@ -20,6 +20,21 @@ Landing redesigned as a conversion page: hero scan console, noise-vs-signal comp
 **Deviation from canon:** radius 2px → 6/14px (softer cards). Revert `--radius`/`--radius-lg` if sharp edges are preferred.
 **Blockers:** none  
 **Next recommended:** `@ui-accessibility-audit milestone - landing`
+
+## Cross-framework action (@x-director)
+**Date:** 2026-11-29
+**Request:** "verify all uncommitted changes, apply any adjustments that you find necessary"
+**Frameworks involved:** .ai, .ai.ui
+**Classified framework bucket(s):** cross-framework
+**Routing confidence:** high
+**Preflight (frameworks installed):** .ai yes | .ai.ui yes | .ai.biz yes | .ai.soc yes | .ai.cto yes | .ai.flutter yes | .ai.mlt yes
+**Executed:**
+1. @ai-director - "verify all uncommitted changes, apply any adjustments that you find necessary" → typecheck exit 0; customer logo left unchanged
+2. @ui-director - "verify the uncommitted landing page and apply any visual or accessibility adjustments that you find necessary" → tour, contact option, and Spanish switch checked in the browser
+**User correction:** none
+**Coordination notes:** Customer logo was put back to the existing mask and is not to be restyled. Screenshot-tour buttons at the ends are `disabled`.
+**Blockers:** none on the page. Commit still waits on `whole-tree`.
+**Next recommended:** @ui-accessibility-audit milestone - landing
 
 ## Design canon
 
