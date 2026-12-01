@@ -1,23 +1,21 @@
 # NEXT — backlog
 
-**Updated:** 2026-11-29
+**Updated:** 2026-12-01
 
 ## Done
 
 | Item | Where |
 |------|-------|
 | Landing + API + compose | `frontend/`, `backend/`, `bin/start.sh` |
-| Iterwire contact login | private `.env.*` (not committed) |
-| Findings board replaces `#reel` | `frontend/` (committed) |
-| Security marketing + stress pilot refresh | `frontend/`, `backend/.../main.py` (whole-tree 2026-11-29) |
+| Security marketing + stress pilot refresh | whole-tree 2026-11-29 |
+| Landing a11y A1/A2 | whole-tree 2026-12-01 |
 
 ## Recommended next
 
 | P | Item |
 |---|------|
-| **0** | `@ui-accessibility-audit` |
-| **1** | `./bin/start.sh prd` smoke |
-| **2** | Confirm founder calendar URL |
+| **0** | `./bin/start.sh prd` smoke |
+| **1** | Confirm founder calendar URL |
 
 ## Blocked on owner
 

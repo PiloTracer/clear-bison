@@ -34,7 +34,7 @@ img { display: block; max-width: 100%; height: auto; }
 h1, h2, h3, p, ul, ol, figure { margin: 0; }
 ul, ol { list-style: none; padding: 0; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-main:focus, #contact:focus { outline: none; }
+main:focus:not(:focus-visible), #contact:focus:not(:focus-visible) { outline: none; }
 #top { display: block; }
 ::selection { background: var(--accent); color: var(--bg); }
 

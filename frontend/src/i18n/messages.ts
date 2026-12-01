@@ -49,6 +49,7 @@ export type Messages = {
     tour: {
       label: string;
       expand: string;
+      expandAria: string;
       previous: string;
       next: string;
       pause: string;
@@ -169,6 +170,7 @@ export const messages: Record<Locale, Messages> = {
       tour: {
         label: "ClearBison Manager tour",
         expand: "Full screenshot",
+        expandAria: "Full screenshot (opens in a new tab)",
         previous: "Previous screenshot",
         next: "Next screenshot",
         pause: "Pause screenshot rotation",
@@ -325,6 +327,7 @@ export const messages: Record<Locale, Messages> = {
       tour: {
         label: "Recorrido por ClearBison Manager",
         expand: "Captura completa",
+        expandAria: "Captura completa (se abre en una pestaña nueva)",
         previous: "Captura anterior",
         next: "Captura siguiente",
         pause: "Pausar la rotación de capturas",

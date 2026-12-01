@@ -97,7 +97,7 @@ export function WorkspaceTour() {
               <Icon name={playing ? "pause" : "play"} size={17} />
             </button>
           )}
-          <a href={SCREENSHOTS[active]} target="_blank" rel="noopener">
+          <a href={SCREENSHOTS[active]} target="_blank" rel="noopener noreferrer" aria-label={tour.expandAria}>
             {tour.expand}<Icon name="expand" size={16} />
           </a>
         </div>

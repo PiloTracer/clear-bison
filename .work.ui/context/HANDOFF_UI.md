@@ -1,11 +1,21 @@
 # HANDOFF_UI
 
-**Status:** Active · **Updated:** 2026-11-29  
+**Status:** Active · **Updated:** 2026-12-01  
 **Pick-up:** `.work.ui/plans/NEXT_UI.md`
 
 ## State
 
 Landing ships scan/remediate + Manager tour + stress-test pilot + contact intake. Customer logo stays the existing mask. Whole-tree close committed the site on 2026-11-29.
+
+## Latest action (@ui-accessibility-audit)
+**Date:** 2026-12-01  
+**Mode:** milestone — landing  
+**Verdict:** pass (A1+A2 remediated)  
+**Report:** `.work.ui/reports/20261201-a11y-landing.md`  
+**Fixed:** A1 focus ring on skip/contact (`globals.css`); A2 expand `aria-label` + noreferrer (`WorkspaceTour.tsx`, `messages.ts`)  
+**Open info:** A3 token-contrast script naming / optional jest-axe  
+**Waivers:** none  
+**Next recommended:** `@session-control commit` if these a11y fixes should ship
 
 ## Latest action (@ui-director)
 
