@@ -1,6 +1,6 @@
 # NEXT — backlog
 
-**Updated:** 2026-12-01
+**Updated:** 2026-12-03
 
 ## Done
 
@@ -14,7 +14,7 @@
 
 | P | Item |
 |---|------|
-| **0** | `./bin/start.sh prd` smoke |
+| **0** | `./bin/start.sh prd rebuild` |
 | **1** | Confirm founder calendar URL |
 
 ## Blocked on owner
