@@ -261,7 +261,7 @@ def _http_get(base: str) -> GetJson:
         except DeskError:
             raise
         except Exception as exc:
-            raise DeskError(f"desk request failed: {type(exc).__name__}") from exc
+            raise DeskError(f"desk request failed: {type(exc).__name__}: {exc}") from exc
         try:
             body = json.loads(payload)
         except json.JSONDecodeError as exc:

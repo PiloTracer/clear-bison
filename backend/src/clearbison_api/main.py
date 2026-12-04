@@ -10,10 +10,21 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, EmailStr, Field
 
 from clearbison_api import __version__
-from clearbison_api.news.cache import public_payload, start_background_refresh, stop_background_refresh
+from clearbison_api.news.cache import (
+    cache_stats,
+    public_payload,
+    start_background_refresh,
+    stop_background_refresh,
+)
 from clearbison_api.settings import settings
 
 logger = logging.getLogger("clearbison_api")
+# Uvicorn configures only its own loggers, so app records below WARNING are dropped without a handler.
+if not logger.handlers:
+    _handler = logging.StreamHandler()
+    _handler.setFormatter(logging.Formatter("%(levelname)s:     %(name)s - %(message)s"))
+    logger.addHandler(_handler)
+logger.setLevel(logging.INFO)
 
 _is_dev = settings.app_env == "dev"
 
@@ -70,7 +81,10 @@ class ContactResponse(BaseModel):
 @app.get("/api/news")
 def news(lang: str | None = Query(default=None)) -> dict:
     """Headlines from the local cache. This handler does not call HeraldFox."""
-    return public_payload(lang)
+    payload = public_payload(lang)
+    if _is_dev:
+        payload["ops"] = cache_stats()
+    return payload
 
 
 @app.get("/health", response_model=HealthResponse)

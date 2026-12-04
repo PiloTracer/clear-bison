@@ -6,11 +6,12 @@ import json
 import os
 import tempfile
 import unittest
+import urllib.error
 import urllib.request
 from pathlib import Path
 from unittest.mock import patch
 
-from clearbison_api.news.cache import public_payload, refresh_news, reset_state
+from clearbison_api.news.cache import _refresh_once, cache_stats, public_payload, refresh_news, reset_state
 from clearbison_api.news.desk import DeskError
 
 
@@ -81,6 +82,57 @@ class NewsCacheTests(unittest.TestCase):
         self.assertEqual(payload["language"], "es")
         self.assertEqual(payload["items"][0]["url"], "https://example.com/story")
         self.assertEqual(payload["desk"]["name"], "Cybersecurity & Threat Intelligence")
+
+    def test_refresh_logs_item_counts(self) -> None:
+        with self.assertLogs("clearbison_api.news.cache", level="INFO") as logs:
+            refresh_news(get_json=_desk_json())
+        joined = "\n".join(logs.output)
+        self.assertIn("news refresh started", joined)
+        self.assertIn("en=1 es=1", joined)
+
+    def test_daemon_logs_why_a_refresh_failed(self) -> None:
+        def deny(*_args, **_kwargs):
+            raise urllib.error.URLError("no route to host")
+
+        with patch.object(urllib.request, "urlopen", deny):
+            with self.assertLogs("clearbison_api.news.cache", level="WARNING") as logs:
+                self.assertEqual(_refresh_once(), 60.0)
+        joined = "\n".join(logs.output)
+        self.assertIn("desk request failed", joined)
+        self.assertIn("no route to host", joined)
+
+    def test_unwritable_cache_dir_logs_the_reason_and_keeps_reads_empty(self) -> None:
+        def deny_mkdir(*_args, **_kwargs):
+            raise PermissionError(13, "Permission denied", "/app/data")
+
+        with patch.object(Path, "mkdir", deny_mkdir):
+            with self.assertLogs("clearbison_api.news.cache", level="WARNING") as logs:
+                self.assertEqual(_refresh_once(), 60.0)
+            self.assertIn("Permission denied", "\n".join(logs.output))
+            self.assertEqual(public_payload("en")["items"], [])
+            self.assertFalse(cache_stats()["present"])
+
+    def test_cache_stats_reports_counts_after_a_refresh(self) -> None:
+        refresh_news(get_json=_desk_json())
+        stats = cache_stats()
+        self.assertTrue(stats["present"])
+        self.assertTrue(stats["directory_writable"])
+        self.assertEqual(stats["counts"], {"en": 1, "es": 1})
+        self.assertIsNotNone(stats["generated_at"])
+        self.assertGreaterEqual(stats["age_seconds"], 0.0)
+
+
+def _desk_json():
+    def get_json(url: str, params: dict) -> dict:
+        if url.endswith("/v1/news"):
+            return {"data": [_story()], "meta": {}}
+        if "/v1/industries/" in url:
+            return {"data": {"name": "Cybersecurity & Threat Intelligence", "tagline": "Desk", "disclaimer": "Sources"}}
+        if url.endswith("/v1/topics"):
+            return {"data": []}
+        raise DeskError(url)
+
+    return get_json
 
 
 def _story() -> dict:

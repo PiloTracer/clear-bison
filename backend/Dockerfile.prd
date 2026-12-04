@@ -14,6 +14,9 @@ ENV PYTHONPATH=/app/src
 ENV PYTHONUNBUFFERED=1
 ENV APP_ENV=prd
 
+# The news daemon writes NEWS_CACHE_PATH as nobody, so the parent dir must exist and be writable.
+RUN mkdir -p /app/data && chown nobody:nogroup /app/data
+
 EXPOSE 8000
 USER nobody
 CMD ["uvicorn", "clearbison_api.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2"]

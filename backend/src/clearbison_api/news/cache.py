@@ -6,6 +6,7 @@ import json
 import logging
 import os
 import threading
+import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -56,6 +57,7 @@ def refresh_news(*, get_json: Any = None) -> dict[str, Any]:
     from clearbison_api.news.desk import build_language_bundles
 
     with _refresh_lock:
+        logger.info("news refresh started")
         bundles = build_language_bundles(get_json=get_json)
         cache = {
             "version": 2,
@@ -64,7 +66,40 @@ def refresh_news(*, get_json: Any = None) -> dict[str, Any]:
             "bundles": bundles,
         }
         _store(cache)
+        logger.info("news refresh stored: %s", _counts_text(bundles))
         return cache
+
+
+def cache_stats() -> dict[str, Any]:
+    """Where the cache lives, whether it is writable, and what it holds. Dev only."""
+    path = cache_path()
+    cached = _load()
+    bundles = cached.get("bundles") if isinstance(cached, dict) else None
+    counts = (
+        {
+            lang: len(bundle.get("items") or [])
+            for lang, bundle in sorted(bundles.items())
+            if isinstance(bundle, dict)
+        }
+        if isinstance(bundles, dict)
+        else {}
+    )
+    return {
+        "path": str(path),
+        "present": isinstance(cached, dict),
+        "directory_writable": os.access(path.parent, os.W_OK),
+        "generated_at": cached.get("generated_at") if isinstance(cached, dict) else None,
+        "age_seconds": _age_seconds(cached) if isinstance(cached, dict) else None,
+        "counts": counts,
+    }
+
+
+def _counts_text(bundles: dict[str, Any]) -> str:
+    return " ".join(
+        f"{lang}={len(bundle.get('items') or [])}"
+        for lang, bundle in sorted(bundles.items())
+        if isinstance(bundle, dict)
+    )
 
 
 def start_background_refresh() -> None:
@@ -94,7 +129,7 @@ def _background_refresh_loop() -> None:
         try:
             delay = _refresh_once()
         except Exception as exc:
-            logger.warning("background desk refresh stopped a cycle: %s", type(exc).__name__)
+            logger.warning("background desk refresh stopped a cycle: %s: %s", type(exc).__name__, exc)
             delay = _REFRESH_RETRY_SECONDS
         if _refresh_stop.wait(delay):
             return
@@ -111,7 +146,7 @@ def _refresh_once() -> float:
     try:
         refresh_news()
     except Exception as exc:
-        logger.warning("background desk refresh failed: %s", type(exc).__name__)
+        logger.warning("news refresh failed, keeping the previous cache: %s: %s", type(exc).__name__, exc)
         return _REFRESH_RETRY_SECONDS
     return ttl
 
@@ -127,7 +162,7 @@ def _load() -> dict[str, Any] | None:
     except FileNotFoundError:
         return None
     except (OSError, json.JSONDecodeError) as exc:
-        logger.warning("news cache load failed: %s", type(exc).__name__)
+        logger.warning("news cache load failed: %s: %s", type(exc).__name__, exc)
         return None
     if not isinstance(data, dict):
         return None
@@ -143,9 +178,15 @@ def _store(cache: dict[str, Any]) -> None:
     global _memory_cache
     path = cache_path()
     path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_suffix(path.suffix + ".tmp")
-    temporary.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
-    temporary.replace(path)
+    # Uvicorn runs several workers, each with its own daemon: a shared temp name lets one
+    # writer truncate the file another is about to publish.
+    temporary = path.with_name(f"{path.name}.{os.getpid()}.{uuid.uuid4().hex}.tmp")
+    try:
+        temporary.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
+        temporary.replace(path)
+    except OSError:
+        temporary.unlink(missing_ok=True)
+        raise
     with _lock:
         _memory_cache = cache
 
