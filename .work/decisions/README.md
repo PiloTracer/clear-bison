@@ -14,6 +14,7 @@ Project-specific ADRs. Process: `.ai/skills/plan-foundation/skill.md` P2 · poin
 
 | ADR | Topic | Status |
 |-----|-------|--------|
-| 001 | REPLACE:ADR_001_TOPIC | Proposed |
+| 001 | Keep the stack that already ships | Decided |
+| 002 | News is a local cache of the cybersecurity desk | Decided |
 
 **Template:** `.ai/templates/work/decisions/YYYYMMDD-NNN-slug.md.template`

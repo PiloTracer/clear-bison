@@ -9,6 +9,7 @@ Status: **Open** | **Mitigated** | **Accepted** | **Closed**
 | R1 | Scope creep before foundation complete | process | M | M | plan-foundation gates; no broad coding until implementation-ready | Open | eng |
 | R2 | Agent marks gate pass without evidence | process / agent | M | M | `.cursorrules` Completion Gate; code-verify | Mitigated | eng |
 | R3 | Secrets committed to git | security | L | H | `.cursorrules` secrets scan; pre-commit | Open | eng |
+| R4 | HeraldFox down or slow | news | M | M | Page reads the local cache. Failed refresh keeps the last file. | Open | eng |
 
 ## Review log
 

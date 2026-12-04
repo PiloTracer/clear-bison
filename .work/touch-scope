@@ -1,7 +1,19 @@
 {
-  "ref": "REPLACE:PROJECT_REF",
-  "updated": "2026-11-29",
-  "goal": "Refresh ClearBison marketing and contact intake for security remediation and the load-testing pilot",
-  "allowed_paths": [".work/context/HANDOFF.md", ".work/touch-scope", "backend/src/clearbison_api/main.py"],
-  "allowed_patterns": ["frontend/src/app/*", "frontend/src/components/*", "frontend/src/i18n/*", "frontend/public/clearbison-manager-*.png", "frontend/public/code-development-group*.png"]
+  "ref": "news-page",
+  "updated": "2026-12-04",
+  "goal": "Add the ClearBison News page for the cybersecurity desk, served only from a local cache",
+  "allowed_paths": [
+    ".work/context/HANDOFF.md",
+    ".work/plans/NEXT.md",
+    ".work/touch-scope",
+    "backend/src/clearbison_api/main.py"
+  ],
+  "allowed_patterns": [
+    "backend/src/clearbison_api/news/*",
+    "backend/tests/*",
+    "frontend/src/app/news/*",
+    "frontend/src/components/*",
+    "frontend/src/components/*.module.css",
+    "frontend/src/i18n/*"
+  ]
 }

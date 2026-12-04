@@ -1,18 +1,29 @@
 import logging
 import smtplib
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from email.message import EmailMessage
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, EmailStr, Field
 
 from clearbison_api import __version__
+from clearbison_api.news.cache import public_payload, start_background_refresh, stop_background_refresh
 from clearbison_api.settings import settings
 
 logger = logging.getLogger("clearbison_api")
 
 _is_dev = settings.app_env == "dev"
+
+
+@asynccontextmanager
+async def _lifespan(_app: FastAPI) -> AsyncIterator[None]:
+    start_background_refresh()
+    yield
+    stop_background_refresh()
+
 
 app = FastAPI(
     title="ClearBison API",
@@ -20,6 +31,7 @@ app = FastAPI(
     docs_url="/docs" if _is_dev else None,
     redoc_url=None,
     openapi_url="/openapi.json" if _is_dev else None,
+    lifespan=_lifespan,
 )
 
 origins = [o.strip() for o in settings.cors_origins.split(",") if o.strip()]
@@ -53,6 +65,12 @@ class ContactRequest(BaseModel):
 class ContactResponse(BaseModel):
     ok: bool
     detail: str
+
+
+@app.get("/api/news")
+def news(lang: str | None = Query(default=None)) -> dict:
+    """Headlines from the local cache. This handler does not call HeraldFox."""
+    return public_payload(lang)
 
 
 @app.get("/health", response_model=HealthResponse)

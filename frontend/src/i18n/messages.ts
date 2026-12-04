@@ -27,6 +27,7 @@ export type Messages = {
     primaryAria: string;
     home: string;
     skip: string;
+    news: string;
   };
   hero: {
     eyebrow: string;
@@ -98,6 +99,14 @@ export type Messages = {
     success: string;
   };
   footer: { productOf: string; backTop: string; legal: string };
+  news: {
+    kicker: string;
+    title: string;
+    lead: string;
+    empty: string;
+    unavailable: string;
+    source: string;
+  };
 };
 
 export const messages: Record<Locale, Messages> = {
@@ -113,6 +122,7 @@ export const messages: Record<Locale, Messages> = {
       primaryAria: "Primary navigation",
       home: "ClearBison home",
       skip: "Skip to content",
+      news: "News",
     },
     hero: {
       eyebrow: "Vulnerability scanning & remediation",
@@ -257,6 +267,14 @@ export const messages: Record<Locale, Messages> = {
       backTop: "Back to top",
       legal: "Security assessments and tests are performed within an authorized scope.",
     },
+    news: {
+      kicker: "Cybersecurity desk",
+      title: "Security news",
+      lead: "Headlines and short summaries from the cybersecurity desk. Each story links to the original publisher.",
+      empty: "No stories are in the cache yet.",
+      unavailable: "The news cache could not be read. Try again in a moment.",
+      source: "Source",
+    },
   },
   es: {
     metaTitle: "ClearBison | Escaneo y remediación de vulnerabilidades",
@@ -270,6 +288,7 @@ export const messages: Record<Locale, Messages> = {
       primaryAria: "Navegación principal",
       home: "Inicio de ClearBison",
       skip: "Saltar al contenido",
+      news: "Noticias",
     },
     hero: {
       eyebrow: "Escaneo y remediación de vulnerabilidades",
@@ -413,6 +432,14 @@ export const messages: Record<Locale, Messages> = {
       productOf: "Un producto de",
       backTop: "Volver arriba",
       legal: "Las evaluaciones de seguridad y las pruebas se realizan dentro de un alcance autorizado.",
+    },
+    news: {
+      kicker: "Mesa de ciberseguridad",
+      title: "Noticias de seguridad",
+      lead: "Titulares y resúmenes breves de la mesa de ciberseguridad. Cada nota enlaza al medio original.",
+      empty: "Todavía no hay notas en la caché.",
+      unavailable: "No se pudo leer la caché de noticias. Inténtalo de nuevo en un momento.",
+      source: "Fuente",
     },
   },
 };
