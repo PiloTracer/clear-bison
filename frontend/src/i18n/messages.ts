@@ -104,8 +104,15 @@ export type Messages = {
     title: string;
     lead: string;
     empty: string;
+    emptyHint: string;
     unavailable: string;
-    source: string;
+    topStory: string;
+    favorites: string;
+    summary: string;
+    readOriginal: string;
+    publisherFallback: string;
+    methodology: string;
+    about: string;
   };
 };
 
@@ -271,9 +278,18 @@ export const messages: Record<Locale, Messages> = {
       kicker: "Cybersecurity desk",
       title: "Security news",
       lead: "Headlines and short summaries from the cybersecurity desk. Each story links to the original publisher.",
-      empty: "No stories are in the cache yet.",
+      empty: "No stories in the current window.",
+      emptyHint: "Check back after the next refresh cycle.",
       unavailable: "The news cache could not be read. Try again in a moment.",
-      source: "Source",
+      topStory: "Top story",
+      favorites: "Also leading",
+      summary: "Summary",
+      readOriginal: "Read original article at {publisher}",
+      publisherFallback: "the publisher",
+      methodology:
+        "These stories are the published cybersecurity desk, in the language of this page. Summaries may contain errors. Follow the underlined link to the original publisher; it opens in a new tab.",
+      about:
+        "This page shows titles, summaries, and links for informational use. It is not affiliated with, endorsed by, or a substitute for the listed publishers. Full articles remain on their source sites.",
     },
   },
   es: {
@@ -437,9 +453,18 @@ export const messages: Record<Locale, Messages> = {
       kicker: "Mesa de ciberseguridad",
       title: "Noticias de seguridad",
       lead: "Titulares y resúmenes breves de la mesa de ciberseguridad. Cada nota enlaza al medio original.",
-      empty: "Todavía no hay notas en la caché.",
+      empty: "No hay noticias en la ventana actual.",
+      emptyHint: "Vuelva tras el próximo ciclo de actualización.",
       unavailable: "No se pudo leer la caché de noticias. Inténtalo de nuevo en un momento.",
-      source: "Fuente",
+      topStory: "Historia principal",
+      favorites: "También destacadas",
+      summary: "Resumen",
+      readOriginal: "Leer el artículo original en {publisher}",
+      publisherFallback: "el medio original",
+      methodology:
+        "Estas noticias son la mesa de ciberseguridad publicada, en el idioma de esta página. Los resúmenes pueden contener errores. Siga el enlace subrayado hasta la publicación original; se abre en una pestaña nueva.",
+      about:
+        "Esta página muestra títulos, resúmenes y enlaces con fines informativos. No está afiliada a las publicaciones listadas, ni cuenta con su respaldo ni las sustituye. Los artículos completos permanecen en sus sitios de origen.",
     },
   },
 };
